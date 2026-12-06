@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Clareza",
+    "slug": "controle-de-gastos",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "scheme": "app.clareza.gastos",
+    "icon": "./assets/brand/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": { "bundleIdentifier": "app.clareza.gastos" },
+    "android": {
+      "package": "app.clareza.gastos",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/brand/adaptive-foreground.png",
+        "backgroundColor": "#153A31"
+      }
+    },
+    "plugins": ["expo-secure-store", ["expo-sqlite", { "useSQLCipher": true, "enableFTS": false }], "expo-notifications", "expo-web-browser", ["expo-image-picker", {
+      "photosPermission": "Permita selecionar uma foto para o seu perfil no Clareza.",
+      "cameraPermission": false,
+      "microphonePermission": false
+    }]]
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src '/* SCRIPT_HASH */'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clareza · Prévia do aplicativo</title>
+  <link rel="icon" type="image/png" href="/* FAVICON */">
+  <style>
+    /* FONT_FACES */
+    :root { --app-canvas: #f2f4ef; --app-border: #dae2d9; --scroll-thumb: #9aafa3; --focus-ring: #1b5948;
+      --frame-top: 47px; --frame-width: min(100vw, 470px); --frame-height: min(960px, calc(100dvh - 65px));
+      --frame-radius: 31px; --frame-border: 1px; color-scheme: light; }
+    [data-theme="dark"] { --app-canvas: #0e1916; --app-border: #2d4239; --scroll-thumb: #59786a; --focus-ring: #a4dfbf; color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; background: radial-gradient(ellipse at 50% 15%, #f0f4e9 0%, #e4ebe1 70%); color: #152721; font: 15px ClarezaRegular, system-ui, sans-serif; }
+    .preview { flex: none; width: var(--frame-width); height: var(--frame-top); padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
+    .preview span { color: #53645b; }
+    #root { display: flex; flex-direction: column; width: var(--frame-width); height: var(--frame-height); min-height: 0; overflow: hidden;
+      background: var(--app-canvas); border-radius: var(--frame-radius); border: var(--frame-border) solid var(--app-border); box-shadow: 0 20px 68px #182b231c; }
+    @media (max-width: 510px) {
+      :root { --frame-height: calc(100dvh - var(--frame-top)); --frame-radius: 0px; --frame-border: 0px; }
+      #root { box-shadow: none; }
+    }
+    [data-theme="dark"] body { background: radial-gradient(ellipse at 50% 15%, #15261f 0%, #0a120f 70%); color: #edf6f0; }
+    [data-theme="dark"] .preview span { color: #abc1b6; }
+    [data-testid="dashboard-scroll"], [data-testid="sheet-scroll"], [data-testid="side-menu-scroll"] { scrollbar-width: thin !important; scrollbar-color: var(--scroll-thumb) transparent; }
+    [data-testid="main-tab-surface"] { touch-action: pan-y pinch-zoom; }
+    input:focus-visible, textarea:focus-visible { outline: 2px solid var(--focus-ring) !important; outline-offset: -1px; }
+    [data-testid="card-carousel"] { scrollbar-width: none !important; overscroll-behavior-x: contain; cursor: grab; user-select: none; }
+    [data-testid="card-carousel"]::-webkit-scrollbar { display: none; }
+    [data-testid="card-carousel"] > div > div { scroll-snap-stop: always; }
+    [data-testid="card-carousel"][data-dragging="true"] { scroll-snap-type: none !important; cursor: grabbing; }
+    [aria-modal="true"] { inset: var(--frame-top) auto auto calc((100vw - var(--frame-width)) / 2) !important;
+      width: var(--frame-width); height: var(--frame-height); overflow: hidden;
+      border-radius: var(--frame-radius); border: var(--frame-border) solid var(--app-border); background: var(--app-canvas) !important; }
+    [aria-modal="true"]:has([data-testid="side-menu"]) { background: transparent !important; }
+    @media (prefers-reduced-motion: no-preference) {
+      [aria-modal="true"]:has([data-testid="sheet-scroll"]) > div { animation: open-sheet 160ms ease-out both; }
+      @keyframes open-sheet { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+  <header class="preview"><strong>Prévia interativa</strong><span>Dados de exemplo</span></header>
+  <div id="root"></div>
+  <script>/* APP_BUNDLE */</script>
+</body>
+</html>
